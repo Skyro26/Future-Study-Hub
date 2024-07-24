@@ -1,6 +1,14 @@
 <?php
-include("db_connect.php");
+session_start();
+include('../assets/include/db.php');
+include('../assets/include/config.php');
+ include("./includes/Header.php");  // Adjust path as per your file structure
 
+// Check if the user is logged in as a student
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
+    header("location:../login.php");
+    exit;
+}
 // Add exam
 $name = $_POST['name'] ?? '';
 $module = $_POST['module'] ?? '';

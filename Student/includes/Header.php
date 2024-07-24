@@ -5,7 +5,7 @@
     <title>Future Study Hub </title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="../../assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400">
     <style>
@@ -100,12 +100,11 @@
         }
     </style>
 </head>
-
 <body>
     <header>
         <nav class="navbar navbar-expand-xl bg-light">
             <div class="container fixed-container">
-                <a class="navbar-brand" href="../../index.php">
+                <a class="navbar-brand" href="/Future-Study-Hub-main/index.php">
                     Future Study Hub
                 </a>
                 <?php
@@ -119,15 +118,15 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link" href="../../index.php">Home</a>
+                                <a class="nav-link" href="/Future-Study-Hub-main/index.php">Home</a>
                             </li>
                             <li class="nav-item">
                                 <div class="dropdown">
                                     <button class="dropbtn" style="font-weight: bold;">Exam</button>
                                     <div class="dropdown-content">
-                                        <a href="../Exam/li/li.html">Listening Exam</a>
-                                        <a href="../Exam/re/re.html">Reading Exam</a>
-                                        <a href="../Exam/wr/wr.html">Writing Exam</a>
+                                        <a href="../li/li.php">Listening Exam</a>
+                                        <a href="../re/re.php">Reading Exam</a>
+                                        <a href="../wr/wr.php">Writing Exam</a>
                                     </div>
                                 </div>
                             </li>
@@ -135,10 +134,10 @@
                                 <a class="nav-link" href="#">IELTS</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="../../material.php">Material </a>
+                                <a class="nav-link" href="/Future-Study-Hub-main/material.php">Material </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/Student/video-lectures.php">Video-Lectures</a>
+                                <a class="nav-link" href="./video-lectures.php">Video-Lectures</a>
 
                             </li>
                         </ul>
@@ -148,7 +147,7 @@
                             <div class="profile-content">
                                 <span style="color:black;">Welcome, <?php echo $row['student_name']; ?></span>
                                 <a href="#">Result</a>
-                                <a href="./logout.php" class="btn btn white">Logout</a>
+                                <a href="../logout.php" class="btn btn white">Logout</a>
                             </div>
                         </button>
                     </div>
@@ -156,8 +155,8 @@
                 } else {
                 ?>
                     <div class="d-flex justify-content-between hide-desktop order-xl-last">
-                        <a href="./login.php" class="btn white">Login</a>
-                        <a href="./Registration.php" class="btn purple">Register <img class="img-fluid" src="./assets/img/arrow.webp" alt="->"></a>
+                        <a href="../../login.php" class="btn white">Login</a>
+                        <a href="../../Registration.php" class="btn purple">Register <img class="img-fluid" src="./assets/img/arrow.webp" alt="->"></a>
                     </div>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
@@ -165,7 +164,7 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link" href="./index.php">Home</a>
+                                <a class="nav-link" href="../../index.php">Home</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="#">Exam</a>
@@ -174,7 +173,7 @@
                                 <a class="nav-link" href="#">IELTS</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="./material.php">Material </a>
+                                <a class="nav-link" href="../../material.php">Material </a>
                             </li>
                         </ul>
                     </div>
@@ -185,6 +184,7 @@
             </div>
         </nav>
     </header>
+    
 </body>
 
 </html>

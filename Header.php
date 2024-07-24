@@ -1,5 +1,9 @@
-<!DOCTYPE html>
-<html lang="en-us" dir="ltr">
+<html>
+<?php
+include('./assets/include/config.php'); // Ensure config.php is included first if it sets any necessary configurations
+include('./assets/include/db.php');
+?>
+̥
 
 <head>
     <title>Future Study Hub </title>
@@ -105,11 +109,10 @@
     <header>
         <nav class="navbar navbar-expand-xl bg-light">
             <div class="container fixed-container">
-                <a class="navbar-brand" href="./index.php">
+                <a class="navbar-brand" href="index.php">
                     Future Study Hub
                 </a>
                 <?php
-                include('./assets/include/db.php');
                 if (isset($_SESSION['email'])) {
                     $email = $_SESSION['email'];
                     $result = mysqli_query($conn, "SELECT * FROM student WHERE email ='" . $email . "'");
@@ -119,14 +122,14 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link" href="./index.php">Home</a>
+                                <a class="nav-link" href="index.php">Home</a>
                             </li>
                             <li class="nav-item">
                                 <div class="dropdown">
                                     <button class="dropbtn" style="font-weight: bold;">Exam</button>
                                     <div class="dropdown-content">
-                                        <a href="./Student/Exam/li/li.html">Listening Exam</a>
-                                        <a href="./Student/Exam/re/re.html">Reading Exam</a>
+                                        <a href="./Student/Exam/li/li.php">Listening Exam</a>
+                                        <a href="./Student/Exam/re/re.php">Reading Exam</a>
                                         <a href="./Student/Exam/wr/wr.html">Writing Exam</a>
                                     </div>
                                 </div>
@@ -138,7 +141,7 @@
                                 <a class="nav-link" href="./material.php">Material </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="/Student/video-lectures.php">Video-Lectures</a>
+                                <a class="nav-link" href="./Student/video-lectures.php">Video-Lectures</a>
 
                             </li>
                         </ul>

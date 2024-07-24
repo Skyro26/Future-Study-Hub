@@ -1,6 +1,8 @@
 <?php
 session_start();
-include 'includes/config.php'; // Adjust path as per your file structure
+include('../assets/include/db.php');
+include('../assets/include/config.php');
+ include("./includes/Header.php");  // Adjust path as per your file structure
 
 // Check if the user is logged in as a student
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
@@ -34,14 +36,14 @@ $videos = $query_videos->fetchAll(PDO::FETCH_OBJ);
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Video Lectures - Future Study Hub</title>
-    <link rel="stylesheet" type="text/css" href="./assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Plus+Jakarta+Sans:wght@400">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="includes/vl_style.css">
 </head>
 
 <body>
-    <?php include("includes/Header.php"); ?>
+    
     <div class="container">
         <h1>Video Lectures</h1>
 

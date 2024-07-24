@@ -18,14 +18,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $studentId = $_POST['studentId'];
         $teacherId = $_SESSION['teacher_id'];
         $suggestion = $_POST['suggestion'];
+        $videoId = $_POST['videoId'];
 
         // Insert suggestion into database
-        $sql = "INSERT INTO teacher_suggestions (student_id, teacher_id, suggestion) 
-                VALUES (:studentId, :teacherId, :suggestion)";
+        $sql = "INSERT INTO teacher_suggestions (student_id, teacher_id, suggestion, video_id) 
+                VALUES (:studentId, :teacherId, :suggestion, :videoId)";
         $query = $dbh->prepare($sql);
         $query->bindParam(':studentId', $studentId, PDO::PARAM_INT);
         $query->bindParam(':teacherId', $teacherId, PDO::PARAM_INT);
         $query->bindParam(':suggestion', $suggestion, PDO::PARAM_STR);
+        $query->bindParam(':videoId', $videoId, PDO::PARAM_INT);
 
         if ($query->execute()) {
             $msg = "Suggestion submitted successfully.";
@@ -78,14 +80,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body class="top-navbar-fixed">
     <div class="main-wrapper">
-
         <!-- ========== TOP NAVBAR ========== -->
         <?php include('includes/topbar.php'); ?>
         <!-- ========== WRAPPER FOR BOTH SIDEBARS & MAIN CONTENT ========== -->
         <div class="content-wrapper">
             <div class="content-container">
                 <?php include('includes/leftbar.php'); ?>
-
                 <div class="main-page">
                     <div class="container-fluid">
                         <div class="row page-title-div">
@@ -106,7 +106,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <!-- /.row -->
                     </div>
                     <!-- /.container-fluid -->
-
                     <section class="section">
                         <div class="container-fluid">
                             <div class="row">
@@ -139,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                                 </thead>
                                                 <tbody>
                                                     <?php
-                                                    $sql = "SELECT s.student_id, s.student_name, v.video_title, p.watched_duration, p.last_watched
+                                                    $sql = "SELECT s.student_id, s.student_name, v.video_id, v.video_title, p.watched_duration, p.last_watched
                                                             FROM progress p
                                                             INNER JOIN student s ON p.student_id = s.student_id
                                                             INNER JOIN videos v ON p.video_id = v.video_id";
@@ -153,10 +152,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                                             <td><?php echo htmlentities($result->watched_duration); ?></td>
                                                             <td><?php echo htmlentities($result->last_watched); ?></td>
                                                             <td>
-                                                                <button type="button" class="btn btn-primary btn-sm suggestion-btn"
-                                                                    data-student-id="<?php echo $result->student_id; ?>"
-                                                                    data-video-title="<?php echo htmlentities($result->video_title); ?>"
-                                                                    data-toggle="modal" data-target="#suggestionModal">
+                                                                <button type="button" class="btn btn-primary btn-sm suggestion-btn" data-student-id="<?php echo $result->student_id; ?>" data-student-name="<?php echo htmlentities($result->student_name); ?>" data-video-id="<?php echo $result->video_id; ?>" data-video-title="<?php echo htmlentities($result->video_title); ?>" data-toggle="modal" data-target="#suggestionModal">
                                                                     Suggestions
                                                                 </button>
                                                             </td>
@@ -182,49 +178,47 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <!-- /.content-wrapper -->
     </div>
     <!-- /.main-wrapper -->
-
     <!-- ========== COMMON JS FILES ========== -->
     <script src="js/jquery/jquery-2.2.4.min.js"></script>
     <script src="js/bootstrap/bootstrap.min.js"></script>
     <script src="js/pace/pace.min.js"></script>
     <script src="js/lobipanel/lobipanel.min.js"></script>
     <script src="js/iscroll/iscroll.js"></script>
-
     <!-- ========== PAGE JS FILES ========== -->
     <script src="js/prism/prism.js"></script>
     <script src="js/DataTables/datatables.min.js"></script>
-
     <!-- ========== THEME JS ========== -->
     <script src="js/main.js"></script>
-
     <!-- ========== SCRIPT TO HANDLE MODAL AND FORM SUBMISSION ========== -->
     <script>
-        $(function () {
+        $(function() {
             // Handle click on Suggestions button
-            $('.suggestion-btn').click(function () {
+            $('.suggestion-btn').click(function() {
                 var studentId = $(this).data('student-id');
-                var videoTitle = $(this).data('video-title');
+                var studentName = $(this).data('student-name'); // Get student's name
+                var videoId = $(this).data('video-id');
+                var videoTitle = $(this).data('video-title'); // Get video title
 
-                $('#studentId').val(studentId);
-                $('#videoTitle').val(videoTitle);
+                $('#studentName').val(studentName); // Set student's name in modal form
+                $('#studentId').val(studentId); // Set student ID in hidden field
+                $('#videoTitle').val(videoTitle); // Set video title in modal form
+                $('#videoId').val(videoId); // Set video ID in hidden field
             });
 
             // Handle form submission via AJAX
-            $('#suggestionForm').submit(function (event) {
+            $('#suggestionForm').submit(function(event) {
                 event.preventDefault();
-
                 var formData = $(this).serialize();
-
                 $.ajax({
                     type: 'POST',
                     url: 'submit_suggestion.php',
                     data: formData,
-                    success: function (response) {
+                    success: function(response) {
                         $('#suggestionModal').modal('hide');
                         alert(response); // Alert success or error message
                         location.reload(); // Reload page to update suggestions
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error(xhr.responseText);
                         alert('Error submitting suggestion.');
                     }
@@ -233,36 +227,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         });
     </script>
 
-   <!-- Modal for Suggestions -->
-<div id="suggestionModal" class="modal fade" role="dialog">
-    <div class="modal-dialog">
-        <!-- Modal content-->
-        <div class="modal-content">
-            <form id="suggestionForm" method="post">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Suggestions</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="studentId" class="control-label">Student ID:</label>
-                        <input type="text" class="form-control" id="studentId" name="studentId" readonly>
+    <!-- Modal for Suggestions -->
+    <div id="suggestionModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <form id="suggestionForm" method="post">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Suggestions</h4>
                     </div>
-                    <div class="form-group">
-                        <label for="videoTitle" class="control-label">Video Title:</label>
-                        <input type="text" class="form-control" id="videoTitle" name="videoTitle" readonly>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <input type="hidden" class="form-control" id="studentId" name="studentId" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentName" class="control-label">Student Name:</label>
+                            <input type="text" class="form-control" id="studentName" name="studentName" readonly>
+                        </div>
+                        <div class="form-group">
+                            <input type="hidden" class="form-control" id="videoId" name="videoId" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="videoTitle" class="control-label">Video Title:</label>
+                            <input type="text" class="form-control" id="videoTitle" name="videoTitle" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="suggestion" class="control-label">Your Suggestions:</label>
+                            <textarea class="form-control" id="suggestion" name="suggestion" rows="4" required></textarea>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="suggestion" class="control-label">Your Suggestions:</label>
-                        <textarea class="form-control" id="suggestion" name="suggestion" rows="4" required></textarea>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Submit</button>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
-</div>
-       
+
+</body>
+
+</html>

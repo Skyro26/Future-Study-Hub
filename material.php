@@ -1,12 +1,14 @@
 <?php
 session_start();
-require_once("./Header.php"); // Adjust the path as needed
+ob_start();
 require_once('./assets/include/db.php');
+require_once("./Header.php"); // Adjust the path as needed
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'student') {
     header("location:./login.php");
     exit;
 }
+ob_end_flush();
 ?>
 <!DOCTYPE html>
 <html lang="en">
